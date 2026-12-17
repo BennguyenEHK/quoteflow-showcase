@@ -18,7 +18,7 @@ Two ways to use it: the **web app** (`quoteflow`) and a **Codex skills package**
 
 * **Polling mail with IMAP was slow and fragile.** I replaced it with OAuth push webhooks (Gmail Pub/Sub, Microsoft Graph) plus a cron job that refreshes tokens every 45 minutes.
 * **LLM output is not always valid JSON.** Every agent response goes through a JSON extractor and repair step, then a schema check, before it touches the database.
-* **Customer data must never leak between companies.** Every database query is scoped by company, and the skills package's database skill is limited to one company's data.
+* **Customer data must never leak between companies.** Data is stored per company, and the skills package keeps live database work scoped to one company.
 
 ## Stack
 
